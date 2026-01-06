@@ -16,6 +16,7 @@ export const useWindowManager = (initialWindows: WindowState[] = []) => {
       zIndex: zIndexCounter + 1,
       x: isMobile ? 0 : window.x,
       y: isMobile ? 0 : window.y,
+      hideHeader: isMobile && window.id === 'mail', // Hide header for Mail app key on Mobile
     }]);
     setZIndexCounter(prev => prev + 1);
   }, [windows, zIndexCounter]);

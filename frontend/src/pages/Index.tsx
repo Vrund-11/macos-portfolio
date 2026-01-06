@@ -104,7 +104,7 @@ const Index: React.FC = () => {
         height = 500;
         break;
       case 'mail':
-        content = <MailContent />;
+        content = <MailContent onClose={() => closeWindow(appId)} />;
         title = 'Mail';
         width = 600;
         height = 500;

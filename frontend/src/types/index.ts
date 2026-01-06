@@ -11,6 +11,7 @@ export interface WindowState {
   height?: number;
   isMinimized?: boolean;
   isMaximized?: boolean;
+  hideHeader?: boolean;
 }
 
 export interface DesktopIcon {

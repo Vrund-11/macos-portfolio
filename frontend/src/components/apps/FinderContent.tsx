@@ -3,19 +3,21 @@ import { Folder, Award, FileText, ExternalLink } from 'lucide-react';
 import { RESUME_DATA } from '@/data/resume';
 
 export const FinderContent: React.FC = () => (
-  <div className="h-full flex overflow-hidden bg-zinc-900 text-white">
+  <div className="h-full flex flex-col md:flex-row overflow-hidden bg-zinc-900 text-white">
     {/* Sidebar */}
-    <div className="w-48 bg-zinc-800/50 p-4 border-r border-white/5 shrink-0">
-      <p className="text-[10px] uppercase tracking-widest opacity-40 font-bold mb-3">Favorites</p>
-      <div className="space-y-2 text-sm">
-        <div className="flex items-center gap-2 text-blue-400 font-medium">
-          <Folder size={14} /> Projects
-        </div>
-        <div className="flex items-center gap-2 opacity-60 hover:opacity-100 cursor-pointer transition-opacity">
-          <Award size={14} /> Certification
-        </div>
-        <div className="flex items-center gap-2 opacity-60 hover:opacity-100 cursor-pointer transition-opacity">
-          <FileText size={14} /> Resume.pdf
+    <div className="w-full md:w-48 bg-zinc-800/50 p-4 border-b md:border-b-0 md:border-r border-white/5 shrink-0 flex md:block gap-4 overflow-x-auto">
+      <div className="min-w-fit">
+        <p className="text-[10px] uppercase tracking-widest opacity-40 font-bold mb-3 hidden md:block">Favorites</p>
+        <div className="flex md:block gap-4 md:space-y-2 text-sm">
+          <div className="flex items-center gap-2 text-blue-400 font-medium whitespace-nowrap">
+            <Folder size={14} /> Projects
+          </div>
+          <div className="flex items-center gap-2 opacity-60 hover:opacity-100 cursor-pointer transition-opacity whitespace-nowrap">
+            <Award size={14} /> Certification
+          </div>
+          <div className="flex items-center gap-2 opacity-60 hover:opacity-100 cursor-pointer transition-opacity whitespace-nowrap">
+            <FileText size={14} /> Resume.pdf
+          </div>
         </div>
       </div>
     </div>

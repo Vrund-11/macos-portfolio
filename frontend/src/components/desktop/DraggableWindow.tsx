@@ -60,7 +60,7 @@ export const DraggableWindow: React.FC<DraggableWindowProps> = ({
       dragMomentum={false}
       initial={isMobile ? { y: '100%' } : { scale: 0.9, opacity: 0, x: window.x, y: window.y }}
       animate={isMaximized 
-        ? { x: 0, y: isMobile ? 0 : 32, width: '100vw', height: isMobile ? '100vh' : 'calc(100vh - 32px)', borderRadius: 0, scale: 1, opacity: 1 } 
+        ? { x: 0, y: isMobile ? 32 : 32, width: '100vw', height: isMobile ? 'calc(100vh - 32px)' : 'calc(100vh - 32px)', borderRadius: 0, scale: 1, opacity: 1 } 
         : { x: window.x, y: window.y, width: size.w, height: size.h, borderRadius: 12, scale: 1, opacity: 1 }
       }
       exit={isMobile ? { y: '100%' } : { scale: 0.9, opacity: 0 }}
@@ -70,6 +70,7 @@ export const DraggableWindow: React.FC<DraggableWindowProps> = ({
       onMouseDown={() => onFocus(window.id)}
     >
       {/* Window Header */}
+      {!window.hideHeader && (
       <div 
         className={`h-11 md:h-10 flex items-center px-4 justify-between shrink-0 ${theme === 'dark' ? 'bg-[#2d2d2d]' : 'bg-gray-100'} cursor-default border-b ${theme === 'dark' ? 'border-white/5' : 'border-black/5'} select-none shadow-sm`} 
         onDoubleClick={() => onMaximize(window.id)}
@@ -78,9 +79,10 @@ export const DraggableWindow: React.FC<DraggableWindowProps> = ({
           {isMobile ? (
             <button 
               onClick={(e) => { e.stopPropagation(); onClose(window.id); }} 
-              className="text-blue-500 flex items-center gap-1 text-sm font-black p-1 active:opacity-50 transition-opacity"
+              className="text-blue-500 bg-white/10 rounded-full px-3 py-1 flex items-center gap-1 text-sm font-bold active:opacity-50 transition-all border border-blue-500/20 shadow-sm"
+              style={{ paddingRight: '12px' }}
             >
-              <ChevronLeft size={22}/> Back
+              <ChevronLeft size={18}/> Back
             </button>
           ) : (
             <>
@@ -98,34 +100,35 @@ export const DraggableWindow: React.FC<DraggableWindowProps> = ({
               </button>
               <button 
                 onClick={(e) => { e.stopPropagation(); onMaximize(window.id); }} 
-                className="w-3.5 h-3.5 rounded-full bg-[#27C93F] border border-black/10 flex items-center justify-center group hover:bg-green-600 shadow-inner"
+                className="w-3.5 h-3.5 rounded-full bg-[#28C840] border border-black/10 flex items-center justify-center group hover:bg-green-600 shadow-inner"
               >
                 <Maximize2 size={8} className="opacity-0 group-hover:opacity-60 text-black" />
               </button>
             </>
-          )}
+          )} 
         </div>
-        <div className="text-[10px] md:text-xs font-black md:opacity-40 uppercase tracking-[0.3em] pointer-events-none truncate px-10">
+        <span className={`text-xs md:text-sm font-bold flex-1 text-center pr-12 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
           {window.title}
-        </div>
-        <div className="w-10"></div>
+        </span>
       </div>
-
-      <div className="flex-1 overflow-hidden relative">
-        {window.content ? React.cloneElement(window.content as React.ReactElement<{ theme?: Theme; isMobile?: boolean }>, { theme, isMobile }) : null}
-      </div>
-
-      {/* Resize Handle */}
-      {!isMaximized && (
-        <div 
-          onMouseDown={startResize}
-          className="absolute bottom-0 right-0 w-8 h-8 cursor-nwse-resize z-[100] flex items-end justify-end p-1 hover:bg-white/5 group transition-all"
-        >
-          <svg width="12" height="12" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-20 group-hover:opacity-100 transition-all scale-125">
-            <path d="M9 1L1 9M9 5L5 9M9 9L8 9" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
-          </svg>
-        </div>
       )}
+
+      {/* Window Content */}
+      <div className="flex-1 overflow-auto relative bg-white">
+          {window.content} 
+          
+          {/* Resize Handle */}
+          {!isMaximized && (
+            <div 
+              className="absolute bottom-0 right-0 w-4 h-4 cursor-se-resize z-50 flex items-end justify-end p-0.5 opacity-50 hover:opacity-100"
+              onMouseDown={startResize}
+            >
+               <svg viewBox="0 0 6 6" className="w-2 h-2 fill-current text-gray-400">
+                  <path d="M6 6L6 0L0 6Z" />
+               </svg>
+            </div>
+          )}
+      </div>
     </motion.div>
   );
 };
