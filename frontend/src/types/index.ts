@@ -37,38 +37,82 @@ export interface Project {
   title: string;
   date: string;
   github: string;
+  live?: string;
   description: string;
+  status: string;
+  tags: string[];
   stack: string[];
-  bullets: string[];
+  chips: string[];
+  featured?: boolean;
+}
+
+export interface Experience {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  tag: string;
+  description: string;
+  chips: string[];
+}
+
+export interface StatItem {
+  value: string;
+  label: string;
+  sublabel: string;
+}
+
+export interface TechStackGroup {
+  name: string;
+  items: string[];
+}
+
+export interface WorkPrinciple {
+  icon: string;
+  title: string;
+  body: string;
+}
+
+export interface OpenToRole {
+  title: string;
+  description: string;
 }
 
 export interface Certification {
   title: string;
   school: string;
   link: string;
+  period: string;
 }
 
 export interface ResumeData {
   name: string;
   role: string;
+  headline: string;
+  subheadline: string;
+  summary: string;
   location: string;
+  education: string;
   contact: {
     email: string;
     phone: string;
     github: string;
     linkedin: string;
   };
-  certification: Certification;
-  summary: string;
-  skills: {
-    languages: string[];
-    frontend: string[];
-    backend: string[];
-    databases: string[];
-    ai_automation: string[];
-    tools: string[];
-  };
+  stats: StatItem[];
+  aboutHeading: string;
+  aboutBody: string;
+  techStackGroups: TechStackGroup[];
+  experiences: Experience[];
   projects: Project[];
+  howIWork: WorkPrinciple[];
+  openToRoles: OpenToRole[];
+  availability: {
+    types: string;
+    location: string;
+    status: string;
+  };
+  certification: Certification;
 }
 
 export type ContextMenuState = {
@@ -77,3 +121,4 @@ export type ContextMenuState = {
 } | null;
 
 export type Theme = 'dark' | 'light';
+
