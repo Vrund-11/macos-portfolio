@@ -10,14 +10,13 @@ interface ProficiencySkill {
 }
 
 const SKILL_PROFICIENCY: ProficiencySkill[] = [
-  { name: 'Node.js & Express.js (v5)', level: 95, tier: 'Expert', projects: 'Canovet, Postik Aahar, Hubbl' },
-  { name: 'TypeScript & JavaScript', level: 95, tier: 'Expert', projects: 'All 6 Production Projects' },
-  { name: 'PostgreSQL & Prisma ORM', level: 90, tier: 'Advanced', projects: 'Canovet (17-table), Postik Aahar (28-table)' },
-  { name: 'React.js (v19) & Next.js 14', level: 90, tier: 'Advanced', projects: 'Postik Aahar, Hubbl, Flatmate Finder' },
-  { name: 'Redis Caching & SSE', level: 85, tier: 'Advanced', projects: 'Canovet (<1ms), Postik Aahar (Real-Time)' },
-  { name: 'Gemini 2.0 & LLM Pipelines', level: 85, tier: 'Advanced', projects: 'Postik Aahar (Multilingual AI), CooLogs' },
-  { name: 'Python, BERT & scikit-learn', level: 80, tier: 'Advanced', projects: 'CooLogs 3-tier Log Classifier' },
-  { name: 'Turborepo Monorepo Architecture', level: 85, tier: 'Advanced', projects: 'Postik Aahar (5 packages), Canovet' },
+  { name: 'TypeScript, Node.js & Express 5 / Hono', level: 95, tier: 'Expert', projects: 'Clenzey, Canovet, SupportPilot, Poshtik Aahar' },
+  { name: 'React 19, Next.js 14 & React Native (Expo)', level: 92, tier: 'Expert', projects: 'SupportPilot, Poshtik Aahar, Canovet, Hubbl' },
+  { name: 'PostgreSQL (PostGIS, pgvector), MongoDB & Redis', level: 90, tier: 'Advanced', projects: 'Clenzey, Canovet, SupportPilot, Poshtik Aahar' },
+  { name: 'GraphQL (Apollo), Socket.IO, BullMQ & SSE', level: 88, tier: 'Advanced', projects: 'SupportPilot, Clenzey, Poshtik Aahar' },
+  { name: 'Docker, Kubernetes, AWS (ECS, S3) & GitHub Actions', level: 85, tier: 'Advanced', projects: 'Clenzey, Canovet, SupportPilot' },
+  { name: 'Testing (Vitest, Playwright, Cypress, Newman, k6)', level: 88, tier: 'Advanced', projects: 'SupportPilot (658+ tests), Clenzey (70+ tests)' },
+  { name: 'AI/ML (Gemini, FastAPI, BERT, scikit-learn)', level: 82, tier: 'Advanced', projects: 'CooLogs, Poshtik Aahar, SupportPilot, EaseTech4' },
 ];
 
 export const SkillsContent: React.FC = () => {

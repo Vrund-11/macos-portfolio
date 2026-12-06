@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { RotateCcw, Trophy, Cpu, User } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { RotateCcw, Cpu, User } from 'lucide-react';
 
 type Player = 'X' | 'O' | null;
 
@@ -15,8 +15,17 @@ export const TicTacToe: React.FC = () => {
   const [vsAI, setVsAI] = useState(true);
   const [scores, setScores] = useState({ x: 0, o: 0, ties: 0 });
 
+  const [isAiThinking, setIsAiThinking] = useState(false);
+  const aiTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (aiTimerRef.current !== null) window.clearTimeout(aiTimerRef.current);
+    };
+  }, []);
+
   const checkWinner = (currentBoard: Player[]) => {
-    for (let combo of WINNING_COMBOS) {
+    for (const combo of WINNING_COMBOS) {
       const [a, b, c] = combo;
       if (currentBoard[a] && currentBoard[a] === currentBoard[b] && currentBoard[a] === currentBoard[c]) {
         return { winner: currentBoard[a], combo };
@@ -36,14 +45,14 @@ export const TicTacToe: React.FC = () => {
     const emptyIndices = currentBoard.map((val, idx) => val === null ? idx : null).filter((val): val is number => val !== null);
     
     // Check if AI can win in 1 move
-    for (let idx of emptyIndices) {
+    for (const idx of emptyIndices) {
       const boardCopy = [...currentBoard];
       boardCopy[idx] = 'O';
       if (checkWinner(boardCopy)?.winner === 'O') return idx;
     }
 
     // Block player win in 1 move
-    for (let idx of emptyIndices) {
+    for (const idx of emptyIndices) {
       const boardCopy = [...currentBoard];
       boardCopy[idx] = 'X';
       if (checkWinner(boardCopy)?.winner === 'X') return idx;
@@ -57,10 +66,11 @@ export const TicTacToe: React.FC = () => {
   };
 
   const handleClick = (index: number) => {
-    if (board[index] || isGameOver) return;
+    if (board[index] || isGameOver || isAiThinking) return;
 
+    const currentPlayer: 'X' | 'O' = vsAI ? 'X' : (isXNext ? 'X' : 'O');
     const newBoard = [...board];
-    newBoard[index] = 'X';
+    newBoard[index] = currentPlayer;
     setBoard(newBoard);
 
     const result = checkWinner(newBoard);
@@ -70,8 +80,8 @@ export const TicTacToe: React.FC = () => {
     }
 
     if (vsAI) {
-      // AI Move turn
-      setTimeout(() => {
+      setIsAiThinking(true);
+      aiTimerRef.current = window.setTimeout(() => {
         const aiMoveIndex = getAIMove(newBoard);
         if (aiMoveIndex !== undefined && aiMoveIndex !== null) {
           newBoard[aiMoveIndex] = 'O';
@@ -79,6 +89,7 @@ export const TicTacToe: React.FC = () => {
           const aiResult = checkWinner(newBoard);
           if (aiResult) updateScore(aiResult.winner);
         }
+        setIsAiThinking(false);
       }, 300);
     } else {
       setIsXNext(!isXNext);
@@ -92,6 +103,8 @@ export const TicTacToe: React.FC = () => {
   };
 
   const resetGame = () => {
+    if (aiTimerRef.current !== null) window.clearTimeout(aiTimerRef.current);
+    setIsAiThinking(false);
     setBoard(Array(9).fill(null));
     setIsXNext(true);
   };
@@ -163,6 +176,11 @@ export const TicTacToe: React.FC = () => {
 
       {/* Footer Controls */}
       <div className="w-full max-w-xs text-center space-y-3">
+        {!winResult && !vsAI && (
+          <p className="text-xs font-semibold text-zinc-400">
+            Turn: <span className={isXNext ? 'text-indigo-400' : 'text-purple-400'}>{isXNext ? 'X (P1)' : 'O (P2)'}</span>
+          </p>
+        )}
         {winResult && (
           <p className="text-sm font-bold text-emerald-400">
             {winResult.winner === 'TIE' ? "It's a Tie!" : `Winner: ${winResult.winner}! 🎉`}

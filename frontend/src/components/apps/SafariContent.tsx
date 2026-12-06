@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { 
-  ArrowLeft, ArrowRight, RotateCcw, Lock, Github, Linkedin, Mail, Phone, 
-  ExternalLink, Award, Code, Briefcase, Cpu, Layers, Sparkles, Terminal, 
-  CheckCircle2, Server, Database, ShieldCheck, Wrench, ChevronRight
+  ArrowLeft, ArrowRight, RotateCcw, Lock, Github, Linkedin, Mail, 
+  ExternalLink, Award, Code, Briefcase, Cpu, Layers, Sparkles, 
+  CheckCircle2, Server, ShieldCheck, ChevronRight, FileText
 } from 'lucide-react';
 import { RESUME_DATA } from '@/data/resume';
 import { Theme } from '@/types';
@@ -12,16 +12,18 @@ interface SafariContentProps {
 }
 
 export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) => {
-  const [url, setUrl] = useState('vrundupadhyay.dev');
+  const [url, setUrl] = useState('portfolio-eosin-psi-44.vercel.app');
   const [view, setView] = useState<'google' | 'search-results' | 'portfolio'>('portfolio'); 
   const [activeTechGroup, setActiveTechGroup] = useState<string>('All');
   const [activeProjectFilter, setActiveProjectFilter] = useState<string>('All');
+  const projectsRef = useRef<HTMLElement>(null);
+  const isDark = theme === 'dark';
 
   const handleSearch = (q: string) => {
     const query = (q || '').toLowerCase();
-    if (query.includes('vrundupadhyay.dev') || query.includes('portfolio')) {
+    if (query.includes('portfolio-eosin-psi-44.vercel.app') || query.includes('vrundupadhyay.dev') || query.includes('portfolio')) {
       setView('portfolio');
-      setUrl('vrundupadhyay.dev');
+      setUrl('portfolio-eosin-psi-44.vercel.app');
     } else {
       setView('search-results');
       setUrl(`google.com/search?q=${encodeURIComponent(query)}`);
@@ -79,7 +81,7 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
         {/* Quick Nav Badges */}
         <div className="hidden sm:flex gap-1">
           <button 
-            onClick={() => { setView('portfolio'); setUrl('vrundupadhyay.dev'); }}
+            onClick={() => { setView('portfolio'); setUrl('portfolio-eosin-psi-44.vercel.app'); }}
             className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-all ${
               view === 'portfolio' ? 'bg-indigo-600 text-white' : 'hover:bg-white/10 opacity-70'
             }`}
@@ -115,10 +117,10 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
               />
             </div>
             <div className="flex gap-3 text-xs opacity-70">
-              <button onClick={() => handleSearch('vrundupadhyay.dev')} className="px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700">
+              <button onClick={() => handleSearch('portfolio-eosin-psi-44.vercel.app')} className="px-3 py-1.5 rounded bg-zinc-800 hover:bg-zinc-700">
                 Search "Vrund Upadhyay"
               </button>
-              <button onClick={() => { setView('portfolio'); setUrl('vrundupadhyay.dev'); }} className="px-3 py-1.5 rounded bg-blue-600 text-white hover:bg-blue-500">
+              <button onClick={() => { setView('portfolio'); setUrl('portfolio-eosin-psi-44.vercel.app'); }} className="px-3 py-1.5 rounded bg-blue-600 text-white hover:bg-blue-500">
                 I'm Feeling Lucky
               </button>
             </div>
@@ -128,15 +130,15 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
           <div className="p-6 max-w-3xl mx-auto space-y-6">
             <p className="text-xs opacity-50 font-mono">About 5 results (0.12 seconds)</p>
             <div 
-              onClick={() => { setView('portfolio'); setUrl('vrundupadhyay.dev'); }} 
+              onClick={() => { setView('portfolio'); setUrl('portfolio-eosin-psi-44.vercel.app'); }} 
               className="cursor-pointer group p-4 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-zinc-800"
             >
-              <p className="text-xs text-emerald-400 font-mono mb-1">https://vrundupadhyay.dev</p>
+              <p className="text-xs text-emerald-400 font-mono mb-1">https://portfolio-eosin-psi-44.vercel.app</p>
               <h3 className="text-lg font-bold text-blue-400 group-hover:underline">
-                Vrund Upadhyay — Full-Stack Engineer & AI Systems Developer
+                {RESUME_DATA.name} — {RESUME_DATA.role}
               </h3>
               <p className="text-xs opacity-75 mt-1 leading-relaxed">
-                Final year B.Tech AI-ML engineer with 2 active internships and production SaaS experience. Building systems at the intersection of software engineering and intelligent automation.
+                {RESUME_DATA.summary}
               </p>
             </div>
           </div>
@@ -151,14 +153,14 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
               
               <div className="relative z-10 space-y-6">
                 <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  <Sparkles size={13} /> Final Year B.Tech AI-ML (2026) · Open To Opportunities
+                  <Sparkles size={13} /> {RESUME_DATA.education} · {RESUME_DATA.availability.status}
                 </span>
 
                 <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight">
                   I build systems that <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400 bg-clip-text text-transparent">think, scale, and ship.</span>
                 </h1>
 
-                <p className="text-sm sm:text-base md:text-lg font-semibold opacity-90 max-w-2xl mx-auto text-indigo-300">
+                <p className={`text-sm sm:text-base md:text-lg font-semibold opacity-90 max-w-2xl mx-auto ${isDark ? 'text-indigo-300' : 'text-indigo-600'}`}>
                   {RESUME_DATA.subheadline}
                 </p>
 
@@ -167,16 +169,29 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                 </p>
 
                 {/* CTAs */}
-                <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-                  <a 
-                    href="#projects" 
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => projectsRef.current?.scrollIntoView({ behavior: 'smooth' })}
                     className="px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2"
                   >
                     View My Work <ChevronRight size={16} />
+                  </button>
+                  <a 
+                    href="/Vrund_Upadhyay_FullStack.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`px-6 py-3 rounded-full font-bold text-xs sm:text-sm transition-all border flex items-center gap-2 ${
+                      isDark ? 'bg-zinc-800 hover:bg-zinc-700 text-white border-zinc-700' : 'bg-white hover:bg-zinc-100 text-zinc-900 border-zinc-300 shadow-sm'
+                    }`}
+                  >
+                    <FileText size={16} /> Resume PDF
                   </a>
                   <a 
                     href={`mailto:${RESUME_DATA.contact.email}`}
-                    className="px-6 py-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm transition-all border border-zinc-700 flex items-center gap-2"
+                    className={`px-6 py-3 rounded-full font-bold text-xs sm:text-sm transition-all border flex items-center gap-2 ${
+                      isDark ? 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border-zinc-700' : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-900 border-zinc-300'
+                    }`}
                   >
                     <Mail size={16} /> Let's Talk
                   </a>
@@ -228,7 +243,9 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                 </div>
 
                 {/* Tech Filters */}
-                <div className="flex flex-wrap gap-1.5 bg-zinc-900/60 p-1.5 rounded-xl border border-zinc-800">
+                <div className={`flex flex-wrap gap-1.5 p-1.5 rounded-xl border ${
+                  isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-zinc-200/70 border-zinc-300'
+                }`}>
                   {['All', ...RESUME_DATA.techStackGroups.map(g => g.name)].map(grpName => (
                     <button 
                       key={grpName}
@@ -236,7 +253,9 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                         activeTechGroup === grpName 
                           ? 'bg-indigo-600 text-white shadow-md' 
-                          : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                          : isDark
+                            ? 'text-zinc-400 hover:text-white hover:bg-white/5'
+                            : 'text-zinc-600 hover:text-zinc-900 hover:bg-black/5'
                       }`}
                     >
                       {grpName}
@@ -251,14 +270,18 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                   .filter(grp => activeTechGroup === 'All' || activeTechGroup === grp.name)
                   .map(grp => (
                     <div key={grp.name} className={`p-5 rounded-2xl border space-y-3 ${
-                      theme === 'dark' ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'
+                      isDark ? 'bg-zinc-900/50 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'
                     }`}>
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+                      <h3 className={`text-xs font-bold uppercase tracking-wider flex items-center gap-2 ${
+                        isDark ? 'text-indigo-400' : 'text-indigo-600'
+                      }`}>
                         <Code size={14} /> {grp.name}
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {grp.items.map(item => (
-                          <span key={item} className="px-2.5 py-1 text-xs font-medium bg-indigo-500/10 text-indigo-300 rounded-lg border border-indigo-500/20">
+                          <span key={item} className={`px-2.5 py-1 text-xs font-medium rounded-lg border ${
+                            isDark ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20' : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                          }`}>
                             {item}
                           </span>
                         ))}
@@ -280,27 +303,33 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
               <div className="space-y-6">
                 {RESUME_DATA.experiences.map(exp => (
                   <div key={exp.id} className={`p-6 sm:p-8 rounded-2xl border space-y-4 ${
-                    theme === 'dark' ? 'bg-zinc-900/60 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'
+                    isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-white border-zinc-200 shadow-sm'
                   }`}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800/60 pb-4">
+                    <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-4 ${
+                      isDark ? 'border-zinc-800/60' : 'border-zinc-200'
+                    }`}>
                       <div>
                         <div className="flex items-center gap-2">
                           <h3 className="text-lg sm:text-xl font-bold">{exp.role}</h3>
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                            isDark ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          }`}>
                             {exp.tag}
                           </span>
                         </div>
-                        <p className="text-xs sm:text-sm font-semibold text-indigo-400 mt-0.5">{exp.company}</p>
+                        <p className={`text-xs sm:text-sm font-semibold mt-0.5 ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`}>{exp.company}</p>
                       </div>
-                      <span className="text-xs opacity-50 font-mono">{exp.period}</span>
+                      <span className="text-xs opacity-60 font-mono">{exp.period}</span>
                     </div>
 
-                    <p className="text-xs sm:text-sm opacity-80 leading-relaxed">{exp.description}</p>
+                    <p className="text-xs sm:text-sm opacity-80 leading-relaxed whitespace-pre-line">{exp.description}</p>
 
                     {/* Metric Chips */}
                     <div className="flex flex-wrap gap-2 pt-2">
                       {exp.chips.map((chip, idx) => (
-                        <span key={idx} className="px-2.5 py-1 text-xs font-semibold bg-zinc-800 text-zinc-300 rounded-md border border-zinc-700">
+                        <span key={idx} className={`px-2.5 py-1 text-xs font-semibold rounded-md border ${
+                          isDark ? 'bg-zinc-800 text-zinc-300 border-zinc-700' : 'bg-zinc-100 text-zinc-700 border-zinc-200'
+                        }`}>
                           {chip}
                         </span>
                       ))}
@@ -311,7 +340,7 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
             </section>
 
             {/* PROJECTS SECTION */}
-            <section id="projects" className="px-6 max-w-5xl mx-auto space-y-8">
+            <section id="projects" ref={projectsRef} className="px-6 max-w-5xl mx-auto space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400">
@@ -321,7 +350,9 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                 </div>
 
                 {/* Project Filter Pills */}
-                <div className="flex flex-wrap gap-1.5 bg-zinc-900/60 p-1.5 rounded-xl border border-zinc-800">
+                <div className={`flex flex-wrap gap-1.5 p-1.5 rounded-xl border ${
+                  isDark ? 'bg-zinc-900/60 border-zinc-800' : 'bg-zinc-200/70 border-zinc-300'
+                }`}>
                   {projectTags.map(tag => (
                     <button 
                       key={tag}
@@ -329,7 +360,9 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                       className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                         activeProjectFilter === tag 
                           ? 'bg-indigo-600 text-white shadow-md' 
-                          : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                          : isDark
+                            ? 'text-zinc-400 hover:text-white hover:bg-white/5'
+                            : 'text-zinc-600 hover:text-zinc-900 hover:bg-black/5'
                       }`}
                     >
                       {tag}
@@ -344,7 +377,13 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                   <div 
                     key={proj.id} 
                     className={`p-6 rounded-2xl border flex flex-col justify-between space-y-4 transition-all hover:border-indigo-500/50 ${
-                      proj.featured ? 'md:col-span-2 border-indigo-500/30 bg-gradient-to-br from-indigo-950/20 via-zinc-900/80 to-zinc-900/60' : 'bg-zinc-900/60 border-zinc-800'
+                      proj.featured
+                        ? isDark
+                          ? 'md:col-span-2 border-indigo-500/30 bg-gradient-to-br from-indigo-950/20 via-zinc-900/80 to-zinc-900/60'
+                          : 'md:col-span-2 border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-white shadow-sm'
+                        : isDark
+                          ? 'bg-zinc-900/60 border-zinc-800'
+                          : 'bg-white border-zinc-200 shadow-sm'
                     }`}
                   >
                     <div className="space-y-3">
@@ -358,9 +397,9 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-emerald-400 font-semibold">{proj.status}</p>
+                          <p className={`text-xs font-semibold ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>{proj.status}</p>
                         </div>
-                        <span className="text-xs opacity-50 font-mono shrink-0">{proj.date}</span>
+                        <span className="text-xs opacity-60 font-mono shrink-0">{proj.date}</span>
                       </div>
 
                       {/* Description */}
@@ -374,7 +413,9 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                       {proj.chips && proj.chips.length > 0 && (
                         <div className="flex flex-wrap gap-1.5">
                           {proj.chips.map((chip, idx) => (
-                            <span key={idx} className="px-2 py-0.5 text-[11px] font-medium bg-zinc-800/80 text-zinc-300 rounded border border-zinc-700/60">
+                            <span key={idx} className={`px-2 py-0.5 text-[11px] font-medium rounded border ${
+                              isDark ? 'bg-zinc-800/80 text-zinc-300 border-zinc-700/60' : 'bg-zinc-100 text-zinc-700 border-zinc-200'
+                            }`}>
                               {chip}
                             </span>
                           ))}
@@ -384,20 +425,26 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                       {/* Stack Pills */}
                       <div className="flex flex-wrap gap-1.5">
                         {proj.stack.map(tech => (
-                          <span key={tech} className="px-2 py-0.5 text-[11px] font-semibold bg-indigo-500/10 text-indigo-300 rounded-full border border-indigo-500/20">
+                          <span key={tech} className={`px-2 py-0.5 text-[11px] font-semibold rounded-full border ${
+                            isDark ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20' : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                          }`}>
                             {tech}
                           </span>
                         ))}
                       </div>
 
                       {/* Action Links */}
-                      <div className="flex items-center gap-4 pt-2 border-t border-zinc-800/50">
+                      <div className={`flex items-center gap-4 pt-2 border-t ${
+                        isDark ? 'border-zinc-800/50' : 'border-zinc-200'
+                      }`}>
                         {proj.github && (
                           <a 
                             href={proj.github} 
                             target="_blank" 
                             rel="noopener noreferrer" 
-                            className="flex items-center gap-1.5 text-xs font-bold text-indigo-400 hover:underline"
+                            className={`flex items-center gap-1.5 text-xs font-bold hover:underline ${
+                              isDark ? 'text-indigo-400' : 'text-indigo-600'
+                            }`}
                           >
                             <Github size={14} /> Repository
                           </a>
@@ -407,7 +454,9 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
                             href={proj.live} 
                             target="_blank" 
                             rel="noopener noreferrer" 
-                            className="flex items-center gap-1.5 text-xs font-bold text-emerald-400 hover:underline"
+                            className={`flex items-center gap-1.5 text-xs font-bold hover:underline ${
+                              isDark ? 'text-emerald-400' : 'text-emerald-700'
+                            }`}
                           >
                             <ExternalLink size={14} /> Live Application
                           </a>
@@ -462,10 +511,14 @@ export const SafariContent: React.FC<SafariContentProps> = ({ theme = 'dark' }) 
               </div>
 
               {/* Availability Details Bar */}
-              <div className="p-4 rounded-xl bg-indigo-600/10 border border-indigo-500/20 text-xs flex flex-wrap items-center justify-between gap-3 text-indigo-300">
+              <div className={`p-4 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-3 ${
+                isDark ? 'bg-indigo-600/10 border-indigo-500/20 text-indigo-300' : 'bg-indigo-50 border-indigo-200 text-indigo-800'
+              }`}>
                 <span><strong>Open to:</strong> {RESUME_DATA.availability.types}</span>
                 <span><strong>Location:</strong> {RESUME_DATA.availability.location}</span>
-                <span className="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 font-bold">
+                <span className={`px-2.5 py-1 rounded font-bold ${
+                  isDark ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-100 text-emerald-800'
+                }`}>
                   ● {RESUME_DATA.availability.status}
                 </span>
               </div>

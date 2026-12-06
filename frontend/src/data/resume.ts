@@ -2,12 +2,12 @@ import { ResumeData } from '@/types';
 
 export const RESUME_DATA: ResumeData = {
   name: "Vrund Upadhyay",
-  role: "Full-Stack Engineer & AI Systems Developer",
+  role: "Full-Stack Developer (React / Node.js / TypeScript)",
   headline: "I build systems that think, scale, and ship.",
-  subheadline: "Full-Stack Engineer · AI Systems · 2 Internships · 1 SaaS in Production",
-  summary: "I design and build production-grade software — from database schemas and API architectures to intelligent automation pipelines and cross-platform interfaces. Currently interning at two companies simultaneously while shipping my own multi-tenant SaaS product. Final year B.Tech AI-ML, Silver Oak University (2026).",
-  location: "Ahmedabad, Gujarat, India (Open to Remote)",
-  education: "Final year B.Tech AI-ML, Silver Oak University (2026)",
+  subheadline: "Full-Stack Developer · ~1 Yr Production Experience · B.Tech AI & ML (2026) · 5 Interns Mentored",
+  summary: "Full-Stack Developer (B.Tech AI & ML, 2026) with about a year of production experience building web, mobile, and backend systems with React, Node.js, TypeScript, PostgreSQL, MongoDB, and Redis. Delivered marketplace and AI support platforms with REST and GraphQL API development, microservices, CI/CD pipelines, and cloud deployment (AWS, Docker, Kubernetes). Supported a pilot with 200 users and 5 partners with zero downtime; mentored 5 interns.",
+  location: "Ahmedabad, India (Open to Remote)",
+  education: "B.Tech AI & ML, Silver Oak University (2022 – 2026, Graduated Jun 2026)",
   contact: {
     email: "vrundupadhyay1103@gmail.com",
     phone: "+91 99788 03941",
@@ -15,130 +15,151 @@ export const RESUME_DATA: ResumeData = {
     linkedin: "https://www.linkedin.com/in/vrund-upadhyay"
   },
   stats: [
-    { value: "2", label: "Active", sublabel: "Internships" },
-    { value: "5+", label: "Production", sublabel: "Projects Shipped" },
-    { value: "400+", label: "REST Endpoints", sublabel: "Built" },
-    { value: "50+", label: "Database Tables", sublabel: "Designed" },
-    { value: "3", label: "Developers", sublabel: "Mentored" }
+    { value: "~1 yr", label: "Production", sublabel: "Experience" },
+    { value: "6+", label: "Production", sublabel: "Projects Shipped" },
+    { value: "300+", label: "API Endpoints", sublabel: "REST & GraphQL" },
+    { value: "60+", label: "DB Models", sublabel: "& Tables Designed" },
+    { value: "5", label: "Interns", sublabel: "Mentored" }
   ],
   aboutHeading: "Engineer. Builder. Systems Thinker.",
-  aboutBody: "I don't just write code — I architect systems.\n\nBefore a single line of code is written, I define the product: what it does, who uses it, how data flows, where it scales, and what breaks under load. I write PRDs, app flows, and technical specs. Then I build them — backend to frontend, database to deployment.\n\nMy work sits at the intersection of software engineering and intelligent systems. I've integrated LLMs (Gemini, Mistral, OpenAI) into production applications, built ML classification pipelines using BERT and scikit-learn, designed real-time architectures with SSE and WebSockets, and shipped cross-platform mobile apps with Expo React Native.\n\nRight now I'm doing all of this at two internships simultaneously — building Canovet (a pet-care service platform) and Hubbl (a pan-India tech community platform, Remote) — while independently shipping Postik Aahar, a multi-tenant SaaS restaurant operating system.\n\nI mentor 3 junior developers. I co-founded a software studio that generated real revenue. I believe the best engineers understand the product they're building as deeply as the code behind it.",
+  aboutBody: "I don't just write code — I architect systems.\n\nBefore a single line of code is written, I define the product: what it does, who uses it, how data flows, where it scales, and what breaks under load. I write PRDs, app flows, and technical specs, then build them end to end — backend to frontend, database to cloud deployment.\n\nMy work spans full-stack web, cross-platform mobile (Expo React Native), microservices, real-time systems (Socket.IO, SSE, BullMQ), geospatial dispatch (PostGIS), financial ledgers (Razorpay), and AI/ML pipelines (Gemini, BERT, FastAPI, pgvector).\n\nCurrently working as a Full-Stack Developer at Clenzey, where I built a PostGIS dispatch engine, a guarded booking state machine (70+ Vitest tests), Socket.IO live tracking, Razorpay + BullMQ payroll, and AWS ECS/GitHub Actions CI/CD — supporting a 200-user, 5-partner pilot with zero downtime. Previously built production systems at Canovet (monorepo, 25+ Prisma models, append-only ledger), Hubbl (Remote community platform), and co-founded EaseTech4 (3 paid AI desktop apps and client websites).\n\nOutside work, I shipped SupportPilot (6 containerised services, GraphQL + DataLoader, 658+ tests, Kubernetes CI/CD) and Poshtik Aahar (Turborepo restaurant OS with 172 endpoints and SSE kitchen display). I've mentored 5 interns across engineering and testing.",
   techStackGroups: [
     {
       name: "Backend & APIs",
-      items: ["Node.js", "Express.js (v5)", "Hono.js", "TypeScript", "REST API Design", "Prisma ORM", "Zod"]
+      items: ["Node.js", "Express 5", "Hono.js", "FastAPI", "TypeScript", "Python", "REST", "GraphQL (Apollo)", "Socket.IO", "SSE", "BullMQ", "Prisma ORM", "Zod", "Swagger", "Microservices"]
     },
     {
       name: "Frontend & Mobile",
-      items: ["Next.js 14", "React.js (v19)", "Expo React Native", "TanStack Query", "TanStack Router", "Zustand", "GSAP", "Three.js", "Tailwind CSS", "Radix UI"]
+      items: ["React 19", "Next.js 14", "React Native (Expo)", "Tailwind CSS", "TanStack Query", "TanStack Router", "Zustand", "Radix UI", "GSAP", "Three.js"]
     },
     {
       name: "Databases & Caching",
-      items: ["PostgreSQL", "MongoDB", "Redis", "Supabase", "Cloudflare R2"]
+      items: ["PostgreSQL", "PostGIS", "pgvector", "MongoDB", "Mongoose", "Redis", "Supabase", "Cloudflare R2"]
     },
     {
-      name: "AI & Intelligent Systems",
-      items: ["Gemini 2.0 Flash", "OpenAI API", "OpenRouter (Mistral)", "VAPI", "n8n", "BERT", "Sentence Transformers", "DistilBERT", "scikit-learn", "FastAPI", "Python"]
+      name: "Cloud, DevOps & CI/CD",
+      items: ["AWS (S3, ECS)", "Docker", "docker-compose", "Kubernetes", "GitHub Actions", "Turborepo", "Vercel", "Render", "Cloudflare Workers", "Git & GitHub"]
     },
     {
-      name: "Auth, Payments & Security",
-      items: ["JWT", "RBAC", "bcryptjs", "OTP flows", "Razorpay", "Binary file validation"]
+      name: "Testing & Performance",
+      items: ["Vitest", "Playwright", "Cypress", "Supertest", "Newman", "pytest", "k6 Load Testing", "Performance Optimization"]
     },
     {
-      name: "Infrastructure & Tools",
-      items: ["Turborepo", "Vercel", "Render", "Cloudflare Workers", "node-cron", "Git", "GitHub", "Postman", "Prisma Studio"]
+      name: "Auth, Payments & AI",
+      items: ["JWT", "4-Tier RBAC", "CSRF & Rate Limiting", "Razorpay", "FCM Push", "Gemini API", "OpenAI API", "OpenRouter (Mistral)", "BERT", "scikit-learn", "VAPI", "n8n"]
     }
   ],
   experiences: [
     {
+      id: "clenzey",
+      company: "Clenzey",
+      role: "Full-Stack Developer",
+      period: "Sep 2026 – Present · Ahmedabad, IN",
+      tag: "Current Role",
+      description: "Built a zone-based dispatch engine using PostGIS spatial queries and BullMQ queues with configurable retry and expiry plus an admin override path. Implemented an explicit booking state machine with guarded transitions backed by 70+ Vitest unit and integration tests. Built real-time Socket.IO partner location/status tracking, FCM push notifications, an ETA service, Razorpay payments, and a BullMQ payroll worker for dispute-aware settlements with audit trails. Containerised services with Docker/docker-compose (separate PostGIS image), defined AWS ECS task definitions, set up GitHub Actions CI/CD (lint, type-check, test, deploy), implemented 4-tier RBAC (Finance, Ops, Support, SuperAdmin) with Redis rate limiting, Zod validation, Swagger docs, and Playwright E2E specs, fixed cancellation matching/reassignment bugs, and supported a 200-user, 5-partner pilot with zero downtime.",
+      chips: ["PostGIS + BullMQ", "70+ Vitest Tests", "Socket.IO + FCM", "Razorpay Payroll", "AWS ECS + Docker", "4-Tier RBAC", "200 Users · 0 Downtime"]
+    },
+    {
       id: "canovet",
       company: "Canovet",
       role: "Full-Stack Developer Intern",
-      period: "January 2026 – Present",
-      tag: "Current Internship",
-      description: "Architecting a cross-platform pet-care service platform from the ground up — designing the complete backend system (Node.js, Express 5, TypeScript, PostgreSQL with Prisma ORM), a Redis-powered caching layer achieving sub-millisecond session lookups, an intelligent weighted partner matchmaking engine using Haversine geospatial scoring, Razorpay payment lifecycle integration, a multilingual complaint intelligence system (English/Hindi/Gujarati regex + DistilBERT), and a conversational AI-style booking assistant on Expo React Native. 5-package monorepo · 34K+ LOC · 34 REST endpoints · 17-table schema · mentoring 3 engineers.",
-      chips: ["5-package monorepo", "34 REST endpoints", "17-table schema", "Redis <1ms", "Razorpay integrated", "3 engineers mentored"]
+      period: "Jan 2026 – Sep 2026 · Ahmedabad, IN",
+      tag: "Internship",
+      description: "Built the platform as a monorepo (Express 5, TypeScript, Prisma/PostgreSQL with 25+ models, Next.js web, two Expo React Native apps) with shared type and HTTP-client packages, delivering one codebase for customer, partner, and admin experiences. Designed ranked partner dispatch with booking offers and a database-level @@unique([bookingId, partnerId]) constraint preventing double-assignment without distributed locks. Built an append-only financial ledger (integer paise, balances derived by SUM) and idempotent Razorpay webhooks using unique payment IDs. Added Redis session caching, rate-limited OTP verification, JWT refresh rotation, AWS S3 presigned uploads for partner KYC documents, and 40+ composite indexes. Mentored 3 interns on test-case design, bug reports, and defect triage before release.",
+      chips: ["Monorepo (Web + 2 Mobile)", "25+ Prisma Models", "Append-Only Ledger", "Idempotent Webhooks", "AWS S3 KYC", "40+ Indexes", "3 Interns Mentored"]
     },
     {
       id: "hubbl-exp",
       company: "Hubbl",
-      role: "Full-Stack Lead Engineer",
-      period: "July 2026 – Present (Remote)",
-      tag: "Current Leadership · Remote",
-      description: "Leading end-to-end engineering of a pan-India tech community aggregator and speaker matchmaking platform as the sole engineer (Remote) — designing the full system architecture, a 4-role RBAC authentication engine with bcryptjs (12 rounds + pepper) and auto-credential provisioning, a bi-directional speaker matchmaking API with automated email dispatch, an intelligent Bevy platform event scraper using SHA-256 fingerprint deduplication across 19 Indian tech cities, and a React 19 frontend with GSAP ScrollTrigger animations synchronized to Three.js rendering for smooth 60fps UI. ~89K LOC · 169 files · 22 endpoints · 11-table schema · production-ready MVP.",
-      chips: ["Sole Engineer", "Remote", "4-role RBAC", "SHA-256 deduplication", "GSAP + Three.js", "~89K LOC", "Production MVP"]
+      role: "Full-Stack Engineer Intern (Part-time)",
+      period: "Jul 2026 – Aug 2026 · Remote",
+      tag: "Part-time · Remote",
+      description: "Built Hubbl with a React 19 + Vite frontend, Express 5 API, and Prisma/PostgreSQL (Supabase), including bi-directional invites and applications and role-based onboarding for GDG, AWS, and Tableau communities. Implemented JWT (httpOnly) RBAC, CSRF origin checks, honeypot fields, and dual-layer rate limiting (per-IP plus per-account exponential backoff with a bounded LRU) blocking brute-force attempts without Redis. Built a profile-change review queue storing previous and proposed JSON snapshots for admin approval, and a cron scraper (Bevy API, Meetup, SSR data extraction) with SHA-256 deduplication for duplicate-free event ingestion.",
+      chips: ["React 19 + Express 5", "httpOnly JWT + CSRF", "Bounded LRU Limiter", "JSON Snapshot Queue", "SHA-256 Cron Scraper"]
     },
     {
       id: "easetech4",
       company: "EaseTech4 (Freelance Studio)",
-      role: "Co-Founder & Developer",
-      period: "June 2025 – November 2025",
+      role: "Co-Founder and Developer",
+      period: "Jun 2025 – Nov 2025 · Ahmedabad, IN",
       tag: "Entrepreneurial",
-      description: "Co-founded a software studio that built and shipped subscription-based AI-powered Windows applications and client websites — generating consistent revenue across multiple product lines. Shipped 3 Gemini API-powered apps (AI Girlfriend, AI Resume Optimizer, document scanner) on .NET WebView UI, delivered real estate and gymnasium client websites with custom Node.js + React admin panels and lead pipeline backends, and managed 2 interns across parallel project deliveries.",
-      chips: ["Revenue Generated", "3 AI Apps Shipped", "Gemini API", "2 Interns Managed", "Client Delivery"]
+      description: "Co-founded the studio and shipped 3 paid subscription desktop apps (.NET WebView UI + Gemini API): an AI companion chat app with conversation-context management, an AI resume optimizer, and a document scanner with image enhancement, owning UI/UX, build packaging, and release coordination to generate real subscription revenue. Engineered feature-specific prompt pipelines for structured outputs and iteratively tuned prompts for accuracy and tone. Delivered client websites (Lovable scaffolding + custom-coded UI) with Node.js + React admin panels for contact-form and lead management on Vercel and Render. Led and mentored 2 interns across parallel client projects.",
+      chips: ["Subscription Revenue", "3 AI Desktop Apps", "Gemini Prompt Pipelines", "Client Delivery", "2 Interns Mentored"]
     }
   ],
   projects: [
     {
-      id: "postik-aahar",
-      title: "Postik Aahar — Multi-Tenant SaaS Restaurant OS",
-      date: "2026",
+      id: "supportpilot",
+      title: "SupportPilot — Multi-Tenant AI Support Desk",
+      date: "Nov 2026",
+      status: "Personal Flagship",
+      github: "https://github.com/Vrund-11",
+      featured: true,
+      tags: ["Full-Stack", "AI/ML", "Backend", "SaaS"],
+      description: "Built SupportPilot, a multi-tenant AI support desk with React 19, Express 5, MongoDB (Mongoose), PostgreSQL + pgvector, and Redis: 6 containerised services and 120+ REST endpoints with repository-layer tenant scoping tested for cross-tenant isolation.\n\nAdded a GraphQL (Apollo) gateway with DataLoader, Socket.IO with the Redis adapter for live chat, and BullMQ queues with retries and a dead-letter queue for notifications, SLA timers, and webhooks.\n\nOptimised dashboard performance with TanStack Query optimistic updates (client-id dedupe and rollback), virtualised inbox and thread lists, hover prefetch, streamed AI drafts over SSE, and a ~140 KB gzipped entry bundle.\n\nWrote 658 unit and integration tests (Vitest, pytest) with 70%+ line coverage on core services, 14 Cypress and 7 live Playwright E2E tests, and a 46-request live Newman suite (73 assertions) that caught 17 hidden API failures (500/404) fixed before release. Built GitHub Actions CI/CD pipelines (~2m15s lint/type-check/test/build, kind-cluster smoke deploy, Playwright & Cypress E2E, AI eval gate).",
+      chips: ["6 Services", "120+ REST + GraphQL", "658+ Unit/Int Tests", "21 E2E + Newman", "Kubernetes (kind)", "~140 KB Bundle"],
+      stack: ["React 19", "Express 5", "MongoDB", "PostgreSQL/pgvector", "Redis", "GraphQL", "Socket.IO", "BullMQ", "FastAPI", "Docker", "Kubernetes", "GitHub Actions"]
+    },
+    {
+      id: "poshtik-aahar",
+      title: "Poshtik Aahar — Multi-Tenant Restaurant OS",
+      date: "2025 – 2026",
       status: "Production-Ready",
       github: "https://github.com/Vrund-11",
       featured: true,
       tags: ["Full-Stack", "AI/ML", "Backend", "SaaS"],
-      description: "A complete multi-tenant SaaS restaurant operating system — 3 Next.js 14 applications, 1 Hono.js backend API, and a shared Turborepo monorepo architecture.\n\nThe system handles the full restaurant lifecycle: customers scan QR codes to start table sessions and order food, orders stream live to kitchen staff via a custom Server-Sent Events engine (replacing WebSockets for one-directional real-time), and managers monitor operations through a role-based dashboard.\n\nAI layer: customer complaints are analyzed asynchronously via Gemini 2.0 Flash (zero-SDK native REST fetch) — extracting sentiment, categorizing into 8 domains, classifying urgency across 4 tiers, and translating multilingual input.\n\nSecurity: binary magic byte header validation (PNG/JPEG/WebP buffer inspection) blocks spoofed file uploads before Cloudflare R2 execution.",
-      chips: ["327 files", "~50K LOC", "172 REST endpoints", "28-table schema", "15 custom enums", "Gemini 2.0 Flash", "SSE real-time", "Cloudflare R2"],
-      stack: ["Turborepo", "Hono.js", "Next.js 14", "React 18", "PostgreSQL", "Prisma ORM", "Gemini 2.0 Flash", "Cloudflare R2", "SSE", "TanStack Query", "Zustand", "TypeScript", "Tailwind CSS"]
+      description: "Built Poshtik Aahar: 3 Next.js 14 apps plus a Hono API in a Turborepo monorepo (172 endpoints, 28-table PostgreSQL schema, Prisma, Redis caching, Cloudflare R2), covering QR ordering, kitchen display, and admin in one platform.\n\nEngineered a Server-Sent Events (SSE) real-time engine for a live kitchen display with a 9-state table lifecycle, pushing order updates to the kitchen instantly.\n\nIncludes asynchronous Gemini complaint analysis (sentiment, categorization, multilingual translation, urgency) and binary magic byte upload validation before Cloudflare R2 storage.",
+      chips: ["3 Next.js Apps + Hono", "172 REST Endpoints", "28-Table Schema", "Redis Caching", "9-State SSE Engine", "Cloudflare R2"],
+      stack: ["Turborepo", "Hono", "Next.js 14", "PostgreSQL", "Prisma", "Redis", "SSE", "Gemini", "Cloudflare R2", "TypeScript"]
     },
     {
       id: "coologs",
       title: "CooLogs — Intelligent Log Classification System",
-      date: "2026",
-      status: "Live — coologs.vercel.app",
+      date: "2025 – 2026",
+      status: "Live — coologs.vercel.app (Final-Year Project)",
       github: "https://github.com/Vrund-11/coologs-backend",
       live: "https://coologs.vercel.app",
       featured: false,
       tags: ["AI/ML", "Backend"],
-      description: "Built to solve a real problem: drowning in production logs with no quick way to classify what matters.\n\nA 3-tier hybrid classification pipeline:\n→ Tier 1: Regex pattern matching (sub-millisecond, handles obvious cases)\n→ Tier 2: BERT (all-MiniLM-L6-v2) + scikit-learn Logistic Regression with >0.5 confidence gate (handles semantic patterns across 8 log categories)\n→ Tier 3: Gemini LLM fallback (handles ambiguous inputs Tier 2 isn't confident about)\n\nEngineering challenge: Sentence Transformer models crash Render on cold start if loaded eagerly. Solved with lazy model loading — initialized on first request, cached in memory for subsequent calls.",
-      chips: ["3-tier pipeline", "8 log categories", "BERT embeddings", "Gemini fallback", "Live on Vercel"],
-      stack: ["Python", "FastAPI", "Sentence Transformers (all-MiniLM-L6-v2)", "scikit-learn", "joblib", "Gemini API", "Next.js", "TypeScript", "Render", "Vercel"]
+      description: "B.Tech final-year project built to classify noisy production logs automatically via a 3-tier hybrid pipeline:\n→ Tier 1: Regex pattern matching (sub-millisecond, handles obvious cases)\n→ Tier 2: BERT (all-MiniLM-L6-v2) + scikit-learn Logistic Regression with >0.5 confidence gate (handles semantic patterns across 8 log categories)\n→ Tier 3: Gemini LLM fallback (handles ambiguous inputs Tier 2 isn't confident about)\n\nSolved Render cold-start memory crashes with lazy model loading — initialized on first request and cached in memory for subsequent calls.",
+      chips: ["Final-Year Project", "3-Tier Pipeline", "BERT + scikit-learn", "Gemini Fallback", "Live on Vercel"],
+      stack: ["Python", "FastAPI", "BERT (all-MiniLM-L6-v2)", "scikit-learn", "Gemini API", "Next.js", "TypeScript", "Render", "Vercel"]
     },
     {
       id: "talk2hire",
       title: "Talk2Hire — Real-Time AI Voice Interviewer",
-      date: "2025 – Present",
+      date: "Aug – Nov 2025",
       status: "Shipped",
       github: "https://github.com/Vrund-11/Talk2Hire",
       featured: false,
       tags: ["AI/ML", "Gen AI", "Full-Stack"],
-      description: "An AI interviewer platform that conducts full voice-based job interviews end-to-end — no human interviewer needed.\n\nVAPI voice agents handle live speech interaction in real-time. Mistral LLM (via OpenRouter) generates dynamic, role-specific interview questions through structured prompt pipelines — questions adapt based on the candidate's responses and target role.\n\nAfter each interview, n8n automation workflows evaluate the candidate, generate a structured report, and deliver results — all without manual intervention. Supabase manages authentication and persists multi-turn conversation state throughout the session.",
+      description: "An AI interviewer platform that conducts full voice-based job interviews end-to-end — no human interviewer needed.\n\nVAPI voice agents handle live speech interaction in real time. Mistral LLM (via OpenRouter) generates dynamic, role-specific interview questions through structured prompt pipelines that adapt to candidate responses.\n\nAfter each interview, n8n automation workflows evaluate the candidate and deliver structured reports while Supabase manages auth and multi-turn conversation state.",
       chips: ["VAPI Voice Agents", "Mistral LLM", "n8n Workflows", "Real-Time Speech"],
       stack: ["Next.js", "Supabase", "VAPI", "OpenRouter (Mistral LLM)", "n8n", "TypeScript"]
     },
     {
       id: "flatmate-finder",
       title: "Flatmate Finder Pro",
-      date: "2025",
+      date: "2026",
       status: "Shipped",
       github: "https://github.com/Vrund-11/flatmate-finder-pro",
       featured: false,
       tags: ["Full-Stack", "Frontend"],
-      description: "A flatmate discovery web app with advanced filtering, profile matching, and a fully accessible component system.\n\nBuilt with TanStack Query for async server-state caching and TanStack Router for type-safe file-based routing — both chosen over Redux + React Router for lower boilerplate and better TypeScript integration. Radix UI primitives ensure accessibility out of the box. Deployed on Cloudflare Workers for edge-native performance with no cold starts.",
+      description: "A flatmate discovery web app with advanced filtering, profile matching, and a fully accessible component system.\n\nBuilt with TanStack Query for async server-state caching and TanStack Router for type-safe file-based routing — paired with Radix UI primitives for out-of-the-box accessibility and deployed on Cloudflare Workers for edge-native performance.",
       chips: ["TanStack Router", "Cloudflare Edge", "Accessible UI"],
       stack: ["React 19", "TanStack Router", "TanStack Query", "Radix UI", "Tailwind CSS 4", "Zod", "react-hook-form", "Cloudflare Workers", "TypeScript"]
     },
     {
       id: "hubbl-proj",
-      title: "Hubbl — Pan-India Tech Community Platform",
-      date: "July 2026 – Present (Remote)",
-      status: "Production MVP",
+      title: "Hubbl — Tech Community & Event Platform",
+      date: "Jul – Aug 2026 (Remote)",
+      status: "Shipped",
       github: "https://github.com/Vrund-11",
       featured: false,
       tags: ["Full-Stack", "Backend"],
-      description: "Pan-India aggregator connecting developer communities (GDG, Tableau, Databricks, AWS, React, AI/Data Science) with tech speakers and event organizers.\n\nBuilt as sole engineer from architecture to deployment (Remote). The technical highlight is the automated Bevy platform event scraper — ingesting events from multiple global developer portals, filtering by 19 Indian tech city keywords, and deduplicating via SHA-256 content fingerprints (title|url|date) to prevent duplicate ingestion across recurring cron runs.\n\nPerformance challenge: simultaneous GSAP ScrollTrigger, @studio-freight/lenis smooth scroll, and Three.js rendering caused frame drops. Fixed by synchronizing the Lenis update loop to gsap.ticker.add() and disabling lag smoothing — restoring smooth 60fps render.",
-      chips: ["Sole Engineer", "Remote", "Bevy Scraper", "60fps Animations"],
-      stack: ["React 19", "TypeScript", "Vite", "Express.js (v5)", "PostgreSQL", "Prisma ORM", "Supabase", "GSAP", "Three.js", "node-cron", "Resend", "bcryptjs", "JWT"]
+      description: "Community onboarding and speaker matchmaking platform built with React 19 + Vite, Express 5, and Prisma/PostgreSQL (Supabase), giving GDG, AWS, and Tableau communities one workflow for bi-directional invites and applications.\n\nHardened with JWT (httpOnly) RBAC, CSRF origin checks, honeypot fields, dual-layer rate limiting (per-IP + per-account exponential backoff with a bounded LRU without Redis), a JSON-snapshot profile-change review queue, and a SHA-256 deduplicated cron scraper (Bevy API, Meetup, SSR extraction).",
+      chips: ["httpOnly JWT + CSRF", "Bounded LRU Limiter", "JSON Review Queue", "SHA-256 Scraper"],
+      stack: ["React 19", "Vite", "TypeScript", "Express 5", "PostgreSQL", "Prisma", "Supabase", "JWT", "node-cron"]
     }
   ],
   howIWork: [
@@ -155,29 +176,29 @@ export const RESUME_DATA: ResumeData = {
     {
       icon: "🚢",
       title: "Ship to learn",
-      body: "Production is the only real teacher. I build for deployment — proper error handling, environment configs, security hardening, and real users from day one."
+      body: "Production is the only real teacher. I build for deployment — proper error handling, testing gates, security hardening, and real users from day one."
     }
   ],
   openToRoles: [
     {
       title: "Full-Stack Engineer",
-      description: "End-to-end product ownership. Node.js + React + PostgreSQL + Redis."
+      description: "End-to-end product ownership. React + Node.js + TypeScript + PostgreSQL + Redis."
     },
     {
       title: "Backend Engineer",
-      description: "API architecture, database design, caching, payment systems, real-time."
+      description: "API architecture, microservices, database design, queues, payments, real-time."
     },
     {
       title: "Software Development Engineer (SDE)",
-      description: "Strong CS fundamentals. System design. Scale. Clean architecture."
+      description: "Strong CS fundamentals, distributed systems, testing, CI/CD, clean architecture."
     },
     {
       title: "AI / Gen AI Engineer",
-      description: "LLM integrations, prompt engineering, AI product development."
+      description: "LLM integrations, pgvector/RAG, prompt pipelines, AI product development."
     },
     {
       title: "AI/ML Engineer",
-      description: "Classification pipelines, BERT, scikit-learn, production ML systems."
+      description: "Classification pipelines, BERT, scikit-learn, FastAPI, production ML systems."
     },
     {
       title: "Associate Product Manager (APM)",
@@ -185,12 +206,12 @@ export const RESUME_DATA: ResumeData = {
     }
   ],
   availability: {
-    types: "Full-time · Internship · Contract",
+    types: "Full-time · Contract · Remote",
     location: "Ahmedabad · Remote · Open to relocation",
-    status: "Immediately Available"
+    status: "Open to Full-Time Opportunities"
   },
   certification: {
-    title: "Full-Stack Development Certificate",
+    title: "Job Ready Full-Stack Development Cohort",
     school: "Sheryians Coding School",
     period: "Sep 2025",
     link: "https://drive.google.com/drive/folders/1eHxJtIlev-2JeJ8miluRvJ3apaNeALxx"

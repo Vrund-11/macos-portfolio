@@ -11,7 +11,7 @@ export const SystemPreferences: React.FC = () => {
         </div>
         <div>
           <h1 className="text-lg font-bold">System Settings</h1>
-          <p className="text-xs text-zinc-400">Portfolio OS v2026.1 (B.Tech AI-ML)</p>
+          <p className="text-xs text-zinc-400">Portfolio OS v2026.2 (B.Tech AI &amp; ML '26)</p>
         </div>
       </div>
 
@@ -23,8 +23,8 @@ export const SystemPreferences: React.FC = () => {
           </div>
           <p className="text-zinc-300"><strong>Developer:</strong> {RESUME_DATA.name}</p>
           <p className="text-zinc-300"><strong>Role:</strong> {RESUME_DATA.role}</p>
-          <p className="text-zinc-300"><strong>Primary Language:</strong> TypeScript / Node.js</p>
-          <p className="text-zinc-300"><strong>AI Engine:</strong> Gemini 2.0 Flash</p>
+          <p className="text-zinc-300"><strong>Primary Stack:</strong> TypeScript / React 19 / Node.js</p>
+          <p className="text-zinc-300"><strong>Infra &amp; AI:</strong> Docker · Kubernetes · AWS · Gemini</p>
         </div>
 
         {/* Database & Storage */}
@@ -32,10 +32,10 @@ export const SystemPreferences: React.FC = () => {
           <div className="flex items-center gap-2 text-emerald-400 font-bold">
             <HardDrive size={16} /> Data Architecture
           </div>
-          <p className="text-zinc-300"><strong>PostgreSQL:</strong> 17+ tables designed</p>
-          <p className="text-zinc-300"><strong>Redis Caching:</strong> &lt;1ms session lookups</p>
-          <p className="text-zinc-300"><strong>REST APIs:</strong> 400+ endpoints built</p>
-          <p className="text-zinc-300"><strong>Cloud:</strong> Vercel + Cloudflare Workers</p>
+          <p className="text-zinc-300"><strong>PostgreSQL:</strong> PostGIS, pgvector &amp; 60+ tables/models</p>
+          <p className="text-zinc-300"><strong>MongoDB &amp; Redis:</strong> Mongoose + Redis caching &amp; BullMQ</p>
+          <p className="text-zinc-300"><strong>APIs:</strong> 300+ REST &amp; GraphQL endpoints</p>
+          <p className="text-zinc-300"><strong>Cloud:</strong> AWS (ECS, S3) · Vercel · Cloudflare</p>
         </div>
 
         {/* Battery & Power */}
@@ -44,8 +44,8 @@ export const SystemPreferences: React.FC = () => {
             <Battery size={16} /> Power & Energy
           </div>
           <p className="text-zinc-300"><strong>Battery Health:</strong> 100% (Always building)</p>
-          <p className="text-zinc-300"><strong>Status:</strong> 2 Active Internships</p>
-          <p className="text-zinc-300"><strong>Availability:</strong> Immediately Available</p>
+          <p className="text-zinc-300"><strong>Current Role:</strong> Full-Stack Dev @ Clenzey</p>
+          <p className="text-zinc-300"><strong>Availability:</strong> {RESUME_DATA.availability.status}</p>
         </div>
 
         {/* Network & Security */}
@@ -54,7 +54,7 @@ export const SystemPreferences: React.FC = () => {
             <Wifi size={16} /> Network & Security
           </div>
           <p className="text-zinc-300"><strong>Connection:</strong> Connected to "Building Things"</p>
-          <p className="text-zinc-300"><strong>Security:</strong> RBAC + JWT + bcryptjs</p>
+          <p className="text-zinc-300"><strong>Security:</strong> 4-Tier RBAC · httpOnly JWT · CSRF</p>
           <p className="text-zinc-300"><strong>Location:</strong> {RESUME_DATA.location}</p>
         </div>
       </div>

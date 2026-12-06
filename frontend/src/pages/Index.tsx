@@ -35,6 +35,7 @@ import { SystemPreferences } from '@/components/apps/SystemPreferences';
 
 import { useWindowManager } from '@/hooks/useWindowManager';
 import { useTheme } from '@/hooks/useTheme';
+import { RESUME_DATA } from '@/data/resume';
 import { WALLPAPERS } from '@/data/wallpapers';
 import { DesktopIcon as DesktopIconType, ContextMenuState } from '@/types';
 import { toast } from '@/hooks/use-toast';
@@ -52,7 +53,7 @@ function getAppContent(
     case 'finder':
       return { content: <FinderContent />, title: 'Finder — Projects & Code', width: 900, height: 640 };
     case 'experience':
-      return { content: <ExperienceContent />, title: 'Experience — Internships & Roles', width: 850, height: 600 };
+      return { content: <ExperienceContent />, title: 'Experience — Work & Internships', width: 850, height: 600 };
     case 'skills':
       return { content: <SkillsContent />, title: 'Skills & Technology Matrix', width: 820, height: 580 };
     case 'games':
@@ -122,7 +123,16 @@ const Index: React.FC = () => {
     minimizeWindow,
     maximizeWindow,
   } = useWindowManager([
-    { id: 'safari', title: 'Safari — Vrund Upadhyay Portfolio', content: <SafariContent theme={theme} />, x: 60, y: 50, zIndex: 10, width: 1000, height: 720 }
+    {
+      id: 'safari',
+      title: 'Safari — Vrund Upadhyay Portfolio',
+      content: <SafariContent theme={theme} />,
+      x: 60,
+      y: 48,
+      zIndex: 10,
+      width: typeof window !== 'undefined' ? Math.min(1000, Math.max(640, window.innerWidth - 140)) : 1000,
+      height: typeof window !== 'undefined' ? Math.min(680, Math.max(460, window.innerHeight - 140)) : 680,
+    }
   ]);
 
   const [desktopIcons, setDesktopIcons] = useState<DesktopIconType[]>([
@@ -175,15 +185,18 @@ const Index: React.FC = () => {
     }
 
     const { content, title, width, height } = getAppContent(appId, theme, closeWindow, openApp);
+    const offset = (windows.length % 6) * 24;
+    const clampedWidth = Math.min(width, Math.max(360, window.innerWidth - 90));
+    const clampedHeight = Math.min(height, Math.max(320, window.innerHeight - 130));
 
     openWindow({
       id: appId,
       title,
       content,
-      x: 70 + (windows.length * 25),
-      y: 60 + (windows.length * 25),
-      width,
-      height,
+      x: Math.min(70 + offset, Math.max(20, window.innerWidth - clampedWidth - 20)),
+      y: Math.min(52 + offset, Math.max(44, window.innerHeight - clampedHeight - 90)),
+      width: clampedWidth,
+      height: clampedHeight,
       isMinimized: false,
       isMaximized: false,
     }, false);
@@ -279,6 +292,7 @@ const Index: React.FC = () => {
       <SpotlightSearch 
         isOpen={showSpotlight} 
         onClose={() => setShowSpotlight(false)} 
+        onToggle={() => setShowSpotlight(s => !s)}
         onOpenApp={openApp}
       />
 
@@ -315,7 +329,7 @@ const Index: React.FC = () => {
                 <div className="flex-1 overflow-auto">
                   {getAppContent(iosActiveApp, 'dark', () => setIosActiveApp(null), openApp).content}
                 </div>
-                <IOSHomeIndicator dark={false} />
+                <IOSHomeIndicator dark={true} />
               </div>
             )}
           </AnimatePresence>
@@ -362,7 +376,7 @@ const Index: React.FC = () => {
                 "I build systems that think, scale, and ship."
               </p>
               <p className="text-[10px] text-zinc-400 leading-normal">
-                Final Year B.Tech AI-ML (2026) · 2 Active Internships · 1 SaaS in Production
+                {RESUME_DATA.subheadline}
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-black/40 backdrop-blur-2xl border border-white/10 text-white shadow-2xl space-y-3">
@@ -379,12 +393,12 @@ const Index: React.FC = () => {
               </div>
               <div className="grid grid-cols-2 gap-2 text-center text-xs">
                 <div className="bg-white/5 p-2 rounded-xl border border-white/5">
-                  <p className="font-black text-indigo-400 text-sm">400+</p>
-                  <p className="text-[9px] opacity-70">REST Endpoints</p>
+                  <p className="font-black text-indigo-400 text-sm">{RESUME_DATA.stats[2].value}</p>
+                  <p className="text-[9px] opacity-70">{RESUME_DATA.stats[2].label}</p>
                 </div>
                 <div className="bg-white/5 p-2 rounded-xl border border-white/5">
-                  <p className="font-black text-emerald-400 text-sm">50+</p>
-                  <p className="text-[9px] opacity-70">DB Tables</p>
+                  <p className="font-black text-emerald-400 text-sm">{RESUME_DATA.stats[3].value}</p>
+                  <p className="text-[9px] opacity-70">{RESUME_DATA.stats[3].label}</p>
                 </div>
               </div>
             </div>
@@ -403,18 +417,25 @@ const Index: React.FC = () => {
           </div>
 
           <AnimatePresence>
-            {windows.map(w => !w.isMinimized && (
-              <DraggableWindow
-                key={w.id}
-                window={w}
-                theme={theme}
-                isMobile={false}
-                onClose={closeWindow}
-                onFocus={handleFocusWindow}
-                onMaximize={maximizeWindow}
-                onMinimize={minimizeWindow}
-              />
-            ))}
+            {windows.map(w => {
+              if (w.isMinimized) return null;
+              const themedWindow =
+                ['safari', 'about', 'terminal', 'notes'].includes(w.id) && React.isValidElement(w.content)
+                  ? { ...w, content: React.cloneElement(w.content as React.ReactElement<{ theme?: 'dark' | 'light' }>, { theme }) }
+                  : w;
+              return (
+                <DraggableWindow
+                  key={w.id}
+                  window={themedWindow}
+                  theme={theme}
+                  isMobile={false}
+                  onClose={closeWindow}
+                  onFocus={handleFocusWindow}
+                  onMaximize={maximizeWindow}
+                  onMinimize={minimizeWindow}
+                />
+              );
+            })}
           </AnimatePresence>
 
           {contextMenu && (

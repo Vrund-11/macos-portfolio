@@ -11,6 +11,23 @@ interface CommandLog {
   output: React.ReactNode;
 }
 
+const HELP_OUTPUT = (
+  <div className="text-zinc-400 space-y-1">
+    <p>Available commands:</p>
+    <p><span className="text-emerald-400">whoami</span> — Display bio &amp; headline</p>
+    <p><span className="text-emerald-400">neofetch</span> — Display system &amp; developer specs</p>
+    <p><span className="text-emerald-400">hire me</span> — Display HIRE ME ASCII banner</p>
+    <p><span className="text-emerald-400">skills</span> — View full tech stack matrix</p>
+    <p><span className="text-emerald-400">projects</span> — List production projects</p>
+    <p><span className="text-emerald-400">experience</span> — View roles &amp; internships</p>
+    <p><span className="text-emerald-400">education</span> — View degree &amp; cohort</p>
+    <p><span className="text-emerald-400">contact</span> — Get email, github &amp; phone</p>
+    <p><span className="text-emerald-400">resume</span> — Trigger resume PDF download</p>
+    <p><span className="text-emerald-400">ls / pwd / git log / ping vrund</span> — UNIX utilities</p>
+    <p><span className="text-emerald-400">clear</span> — Clear terminal output</p>
+  </div>
+);
+
 export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark' }) => {
   const [input, setInput] = useState('');
   const [logs, setLogs] = useState<CommandLog[]>([
@@ -26,21 +43,7 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark'
     },
     {
       cmd: 'help',
-      output: (
-        <div className="text-zinc-400 space-y-1">
-          <p>Available commands:</p>
-          <p><span className="text-emerald-400">whoami</span> — Display bio & headline</p>
-          <p><span className="text-emerald-400">neofetch</span> — Display system & developer specs</p>
-          <p><span className="text-emerald-400">hire me</span> — Display HIRE ME ASCII banner</p>
-          <p><span className="text-emerald-400">skills</span> — View full tech stack matrix</p>
-          <p><span className="text-emerald-400">projects</span> — List production projects</p>
-          <p><span className="text-emerald-400">experience</span> — View internships & roles</p>
-          <p><span className="text-emerald-400">contact</span> — Get email, github & phone</p>
-          <p><span className="text-emerald-400">resume</span> — Trigger resume PDF download</p>
-          <p><span className="text-emerald-400">ls / pwd / git log / ping vrund</span> — UNIX utilities</p>
-          <p><span className="text-emerald-400">clear</span> — Clear terminal output</p>
-        </div>
-      )
+      output: HELP_OUTPUT
     }
   ]);
 
@@ -88,13 +91,13 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark'
               <p className="text-emerald-400 font-bold">vrund@macbook-pro</p>
               <p className="text-zinc-500">-----------------</p>
               <p><strong className="text-indigo-400">OS:</strong> Portfolio OS 2026</p>
-              <p><strong className="text-indigo-400">Host:</strong> vrundupadhyay.dev</p>
-              <p><strong className="text-indigo-400">Kernel:</strong> Node.js + React 19 + Next.js 14</p>
-              <p><strong className="text-indigo-400">Uptime:</strong> Always building</p>
+              <p><strong className="text-indigo-400">Host:</strong> portfolio-eosin-psi-44.vercel.app</p>
+              <p><strong className="text-indigo-400">Kernel:</strong> Node.js (Express 5) + React 19 + Next.js</p>
+              <p><strong className="text-indigo-400">Uptime:</strong> ~1 yr production experience</p>
               <p><strong className="text-indigo-400">IDE:</strong> Cursor / VS Code</p>
-              <p><strong className="text-indigo-400">RAM:</strong> Redis (&lt;1ms session caching)</p>
-              <p><strong className="text-indigo-400">Disk:</strong> PostgreSQL (17+ tables)</p>
-              <p><strong className="text-indigo-400">GPU:</strong> Gemini 2.0 Flash</p>
+              <p><strong className="text-indigo-400">RAM:</strong> Redis + BullMQ + Socket.IO</p>
+              <p><strong className="text-indigo-400">Disk:</strong> PostgreSQL (PostGIS / pgvector) + MongoDB</p>
+              <p><strong className="text-indigo-400">Infra:</strong> Docker + Kubernetes + AWS (ECS, S3)</p>
             </div>
           </div>
         );
@@ -115,7 +118,7 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark'
           </div>
         );
         break;
-      case 'resume':
+      case 'resume': {
         const link = document.createElement('a');
         link.href = '/Vrund_Upadhyay_FullStack.pdf';
         link.download = 'Vrund_Upadhyay_FullStack.pdf';
@@ -130,6 +133,16 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark'
             >
               Click here if download does not start automatically.
             </a>
+          </div>
+        );
+        break;
+      }
+      case 'education':
+        output = (
+          <div className="text-cyan-300 space-y-1">
+            <p className="font-bold text-white">{RESUME_DATA.education}</p>
+            <p className="text-xs text-zinc-400">Final-year project: CooLogs — 3-tier BERT &amp; LLM log classification platform (FastAPI, scikit-learn, Next.js)</p>
+            <p className="text-xs text-zinc-400">{RESUME_DATA.certification.title} — {RESUME_DATA.certification.school} ({RESUME_DATA.certification.period})</p>
           </div>
         );
         break;
@@ -196,9 +209,10 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark'
       case 'git log':
         output = (
           <div className="text-amber-300 font-mono text-xs space-y-1">
-            <p>commit 7f9a2b (HEAD -&gt; main) — Ship Postik Aahar SaaS monorepo</p>
-            <p>commit 4c8e1d — Implement Redis sub-millisecond session lookup for Canovet</p>
-            <p>commit 1a3b5c — Add SHA-256 event deduplication to Hubbl scraper</p>
+            <p>commit 9d4c2a (HEAD -&gt; main) — feat(supportpilot): 6 services, GraphQL + DataLoader, 658 tests &amp; k8s CI/CD</p>
+            <p>commit 7f9a2b — feat(clenzey): PostGIS zone dispatch, 70+ Vitest state machine tests &amp; AWS ECS</p>
+            <p>commit 4c8e1d — feat(poshtik-aahar): Turborepo monorepo with 172 endpoints &amp; 9-state SSE engine</p>
+            <p>commit 1a3b5c — feat(canovet): 25+ model monorepo, append-only ledger &amp; S3 KYC uploads</p>
           </div>
         );
         break;
@@ -207,20 +221,7 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark'
         output = <span className="text-red-400">Nice try. Portfolio protected by Vrund's firewall. 🔐</span>;
         break;
       case 'help':
-        output = (
-          <div className="text-zinc-400 space-y-1">
-            <p>Available commands:</p>
-            <p><span className="text-emerald-400">whoami</span> — Display bio & headline</p>
-            <p><span className="text-emerald-400">neofetch</span> — Display system & developer specs</p>
-            <p><span className="text-emerald-400">hire me</span> — Display HIRE ME ASCII banner</p>
-            <p><span className="text-emerald-400">skills</span> — View full tech stack matrix</p>
-            <p><span className="text-emerald-400">projects</span> — List production projects</p>
-            <p><span className="text-emerald-400">experience</span> — View internships & roles</p>
-            <p><span className="text-emerald-400">contact</span> — Get email, github & phone</p>
-            <p><span className="text-emerald-400">resume</span> — Trigger resume PDF download</p>
-            <p><span className="text-emerald-400">clear</span> — Clear terminal output</p>
-          </div>
-        );
+        output = HELP_OUTPUT;
         break;
       default:
         output = <span className="text-red-400">zsh: command not found: {cleanCmd}. Type "help" for commands.</span>;
@@ -244,7 +245,7 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark'
             <span className="text-emerald-400 font-bold">vrund@macbook-pro</span>
             <span className="text-blue-400 font-bold">~</span>
             <span className="text-zinc-400">$</span>
-            <span className="text-white font-semibold">{log.cmd}</span>
+            <span className={`${theme === 'dark' ? 'text-white' : 'text-zinc-900'} font-semibold`}>{log.cmd}</span>
           </div>
           <div className="pl-4">{log.output}</div>
         </div>
@@ -257,7 +258,7 @@ export const TerminalContent: React.FC<TerminalContentProps> = ({ theme = 'dark'
         <input 
           value={input} 
           onChange={e => setInput(e.target.value)} 
-          className="flex-1 bg-transparent outline-none text-white font-semibold"
+          className={`flex-1 bg-transparent outline-none font-semibold ${theme === 'dark' ? 'text-white' : 'text-zinc-900'}`}
           autoFocus
           spellCheck={false}
         />

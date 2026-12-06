@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Play, RotateCcw, Trophy, ArrowLeft, ArrowRight, ArrowDown, RotateCw } from 'lucide-react';
 
 const COLS = 10;
@@ -162,10 +162,10 @@ export const TetrisGame: React.FC = () => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isPlaying || gameOver) return;
-      if (e.key === 'ArrowLeft' || e.key === 'a') moveLeft();
-      if (e.key === 'ArrowRight' || e.key === 'd') moveRight();
-      if (e.key === 'ArrowDown' || e.key === 's') drop();
-      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') rotate();
+      if (e.key === 'ArrowLeft' || e.key === 'a') { e.preventDefault(); moveLeft(); }
+      if (e.key === 'ArrowRight' || e.key === 'd') { e.preventDefault(); moveRight(); }
+      if (e.key === 'ArrowDown' || e.key === 's') { e.preventDefault(); drop(); }
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') { e.preventDefault(); rotate(); }
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -192,7 +192,13 @@ export const TetrisGame: React.FC = () => {
       </div>
 
       {/* Main Play Area */}
-      <div className="relative my-2 w-[220px] h-[340px] bg-zinc-950 rounded-2xl border border-zinc-800 overflow-hidden shadow-2xl grid grid-cols-10 grid-rows-20">
+      <div
+        className="relative my-2 w-[180px] h-[360px] bg-zinc-950 rounded-2xl border border-zinc-800 overflow-hidden shadow-2xl grid"
+        style={{
+          gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))`,
+        }}
+      >
         {!isPlaying && !gameOver && (
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-4 z-20">
             <h2 className="text-xl font-black text-indigo-400">🧱 Tetris Arcade</h2>

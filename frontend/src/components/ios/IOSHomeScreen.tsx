@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Folder, Globe, User, Terminal as TermIcon, Code, Edit3, Music, Mail, Gamepad2, Play } from 'lucide-react';
+import { Folder, Globe, User, Terminal as TermIcon, Code, Edit3, Music, Mail, Gamepad2, Play, Briefcase, Layers, Phone } from 'lucide-react';
 
 interface IOSAppIcon {
   id: string;
@@ -13,12 +13,15 @@ interface IOSAppIcon {
 const IOS_APPS: IOSAppIcon[] = [
   { id: 'safari', label: 'Safari', icon: <Globe size={28} className="text-white" />, gradient: 'from-sky-400 via-blue-500 to-indigo-600' },
   { id: 'finder', label: 'Projects', icon: <Folder size={28} className="text-white" />, gradient: 'from-blue-500 to-cyan-400' },
+  { id: 'experience', label: 'Experience', icon: <Briefcase size={28} className="text-white" />, gradient: 'from-purple-600 to-indigo-600' },
+  { id: 'skills', label: 'Skills', icon: <Layers size={28} className="text-white" />, gradient: 'from-emerald-500 to-teal-700' },
   { id: 'about', label: 'About', icon: <User size={28} className="text-white" />, gradient: 'from-slate-600 to-zinc-800' },
+  { id: 'contact', label: 'Contact', icon: <Phone size={28} className="text-white" />, gradient: 'from-blue-500 to-sky-600' },
+  { id: 'terminal', label: 'Terminal', icon: <TermIcon size={28} className="text-white" />, gradient: 'from-zinc-700 to-black' },
+  { id: 'notes', label: 'Notes', icon: <Edit3 size={28} className="text-white" />, gradient: 'from-amber-400 to-yellow-600' },
   { id: 'snake', label: 'Snake', icon: <Gamepad2 size={28} className="text-white" />, gradient: 'from-emerald-500 to-teal-700' },
   { id: 'tictactoe', label: 'TicTacToe', icon: <Play size={28} className="text-white" />, gradient: 'from-purple-600 to-pink-600' },
-  { id: 'terminal', label: 'Terminal', icon: <TermIcon size={28} className="text-white" />, gradient: 'from-zinc-700 to-black' },
   { id: 'vscode', label: 'VS Code', icon: <Code size={28} className="text-white" />, gradient: 'from-blue-600 to-indigo-700' },
-  { id: 'notes', label: 'Notes', icon: <Edit3 size={28} className="text-white" />, gradient: 'from-amber-400 to-yellow-600' },
   { id: 'spotify', label: 'Spotify', icon: <Music size={28} className="text-white" />, gradient: 'from-green-500 to-emerald-700' },
   { id: 'mail', label: 'Mail', icon: <Mail size={28} className="text-white" />, gradient: 'from-blue-400 to-sky-600', badge: '1' },
 ];

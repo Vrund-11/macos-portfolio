@@ -6,25 +6,26 @@ import { RESUME_DATA } from '@/data/resume';
 interface SpotlightSearchProps {
   isOpen: boolean;
   onClose: () => void;
+  onToggle: () => void;
   onOpenApp: (appId: string, label: string) => void;
 }
 
-export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, onClose, onOpenApp }) => {
+export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, onClose, onToggle, onOpenApp }) => {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.code === 'Space') {
         e.preventDefault();
-        if (isOpen) onClose();
-        else setQuery('');
+        setQuery('');
+        onToggle();
       } else if (e.key === 'Escape' && isOpen) {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, onToggle]);
 
   if (!isOpen) return null;
 
@@ -32,7 +33,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, onClos
     { type: 'App', title: 'Safari — Portfolio Web', appId: 'safari', icon: <Globe size={18} className="text-blue-400" /> },
     { type: 'App', title: 'Finder — Projects & Code', appId: 'finder', icon: <Folder size={18} className="text-cyan-400" /> },
     { type: 'App', title: 'About Me — Developer Profile', appId: 'about', icon: <User size={18} className="text-emerald-400" /> },
-    { type: 'App', title: 'Experience — Internships & Roles', appId: 'experience', icon: <Briefcase size={18} className="text-purple-400" /> },
+    { type: 'App', title: 'Experience — Work & Internships', appId: 'experience', icon: <Briefcase size={18} className="text-purple-400" /> },
     { type: 'App', title: 'Skills & Tech Matrix', appId: 'skills', icon: <Code size={18} className="text-amber-400" /> },
     { type: 'Game', title: 'Snake Arcade Game 🐍', appId: 'snake', icon: <Terminal size={18} className="text-emerald-400" /> },
     { type: 'Game', title: 'Tic-Tac-Toe AI ❌⭕', appId: 'tictactoe', icon: <Terminal size={18} className="text-purple-400" /> },

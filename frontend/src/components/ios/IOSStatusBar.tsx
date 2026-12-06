@@ -8,11 +8,11 @@ interface IOSStatusBarProps {
 }
 
 const DYNAMIC_ISLAND_STATUSES = [
-  'Building Canovet Monorepo 👨‍💻',
-  'Postik Aahar: 172 endpoints 📦',
-  'Hubbl: 47 new events scraped 🚀',
-  'Redis <1ms session caching ⚡',
-  'Final Year B.Tech AI-ML 2026 🎓'
+  'Clenzey: PostGIS Dispatch & ECS 🚀',
+  'SupportPilot: 658 Tests Green ✅',
+  'Poshtik Aahar: 172 Endpoints 📦',
+  'Canovet: 25+ Models · Monorepo ⚡',
+  'B.Tech AI & ML Grad (Jun 2026) 🎓'
 ];
 
 export const IOSStatusBar: React.FC<IOSStatusBarProps> = ({ isInApp = false, time }) => {

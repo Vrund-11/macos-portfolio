@@ -132,7 +132,7 @@ export const FinderContent: React.FC = () => {
                     </div>
                     <span className="text-xs text-zinc-500 font-mono">{exp.period}</span>
                   </div>
-                  <p className="text-xs text-zinc-300 leading-relaxed">{exp.description}</p>
+                  <p className="text-xs text-zinc-300 leading-relaxed whitespace-pre-line">{exp.description}</p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {exp.chips.map((c, idx) => (
                       <span key={idx} className="px-2 py-0.5 text-[10px] bg-zinc-800 text-zinc-300 rounded border border-zinc-700">

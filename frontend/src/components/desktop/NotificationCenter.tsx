@@ -13,32 +13,32 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, 
   const notifications = [
     {
       id: 1,
-      title: 'Postik Aahar (SaaS)',
-      desc: 'Kitchen: Order #47 delivered. SSE engine active (172 endpoints).',
+      title: 'Clenzey (Current)',
+      desc: 'PostGIS zone dispatch & Razorpay payroll active. 200-user, 5-partner pilot @ 0 downtime.',
       time: 'Just now',
-      icon: <Server className="text-emerald-400" size={16} />,
-      tag: 'Real-Time'
+      icon: <Zap className="text-yellow-400" size={16} />,
+      tag: 'Production'
     },
     {
       id: 2,
-      title: 'Canovet Internship',
-      desc: 'Sub-millisecond Redis session lookups active. Monorepo healthy.',
+      title: 'SupportPilot (Flagship)',
+      desc: '6 containerised services online. 658 unit/integration tests + live Newman suite green.',
       time: '2 min ago',
-      icon: <Zap className="text-yellow-400" size={16} />,
-      tag: 'Backend'
+      icon: <Server className="text-emerald-400" size={16} />,
+      tag: 'AI & K8s'
     },
     {
       id: 3,
-      title: 'Hubbl Lead Engineer',
-      desc: 'Automated Bevy scraper ingested 47 new events across 19 cities.',
+      title: 'Poshtik Aahar (SaaS)',
+      desc: '172 REST endpoints & 9-state SSE kitchen display live across 3 Next.js apps.',
       time: '1 hr ago',
       icon: <CheckCircle2 className="text-blue-400" size={16} />,
-      tag: 'Scraper'
+      tag: 'Real-Time'
     },
     {
       id: 4,
-      title: 'CooLogs Repository',
-      desc: 'New star on GitHub! 3-tier log classification pipeline online.',
+      title: 'CooLogs (Final-Year Project)',
+      desc: '3-tier BERT + Gemini log classifier live on Vercel (coologs.vercel.app).',
       time: '3 hrs ago',
       icon: <Star className="text-amber-400" size={16} />,
       tag: 'AI/ML'
@@ -84,7 +84,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({ isOpen, 
         {/* Footer Widget */}
         <div className="p-3.5 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-center space-y-1 text-xs">
           <p className="font-bold text-indigo-300">Vrund Upadhyay — Status</p>
-          <p className="text-[11px] text-zinc-300">2 Active Internships · Open to Full-time Opportunities</p>
+          <p className="text-[11px] text-zinc-300">Full-Stack Dev @ Clenzey · 5 Interns Mentored · Open to Full-Time Roles</p>
         </div>
       </motion.div>
     </AnimatePresence>

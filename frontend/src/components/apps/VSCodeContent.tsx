@@ -3,21 +3,21 @@ import { Play, FileText } from 'lucide-react';
 
 export const VSCodeContent: React.FC = () => {
   const [code, setCode] = useState(
-    "// index.js\nconsole.log('Environment ready...');\nconsole.log('User: Vrund Upadhyay');\nconsole.log('Building Portfolio Components...');"
+    "// index.js\nconsole.log('Environment ready...');\nconsole.log('User: Vrund Upadhyay');\nconsole.log('Role: Full-Stack Developer (React / Node.js / TypeScript)');"
   );
   const [output, setOutput] = useState<string[]>([]);
 
   const runCode = () => {
     const logs: string[] = [];
     const originalLog = console.log;
-    console.log = (msg: unknown) => logs.push(String(msg));
-    try { 
-      // eslint-disable-next-line no-eval
-      (0, eval)(code); 
-    } catch(e) { 
-      logs.push("Error: " + (e as Error).message); 
+    console.log = (...args: unknown[]) => logs.push(args.map(String).join(' '));
+    try {
+      (0, eval)(code);
+    } catch (e) {
+      logs.push("Error: " + (e as Error).message);
+    } finally {
+      console.log = originalLog;
     }
-    console.log = originalLog;
     setOutput(logs);
   };
 

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Wifi, Battery, Search, Sun, Moon, Apple, Bell, Volume2, Shield } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Wifi, Battery, Search, Sun, Moon, Apple, Bell, Volume2 } from 'lucide-react';
 import { Theme, WindowState } from '@/types';
 
 interface StatusBarProps {
@@ -35,6 +35,28 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [showVolumeSlider, setShowVolumeSlider] = useState(false);
   const [volume, setVolume] = useState(80);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (barRef.current && !barRef.current.contains(e.target as Node)) {
+        setActiveMenu(null);
+        setShowVolumeSlider(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveMenu(null);
+        setShowVolumeSlider(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
 
   useEffect(() => {
     const updateTime = () => {
@@ -54,7 +76,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   };
 
   return (
-    <div className={`h-8 flex items-center justify-between px-3 md:px-4 fixed top-0 w-full z-[10000] backdrop-blur-2xl ${
+    <div ref={barRef} className={`h-8 flex items-center justify-between px-3 md:px-4 fixed top-0 w-full z-[10000] backdrop-blur-2xl ${
       theme === 'dark' ? 'bg-black/40 text-white border-white/10' : 'bg-white/60 text-gray-900 border-black/10'
     } pointer-events-auto border-b shadow-sm transition-colors select-none text-xs`}>
       

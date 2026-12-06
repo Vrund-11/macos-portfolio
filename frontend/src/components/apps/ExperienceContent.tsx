@@ -49,7 +49,7 @@ export const ExperienceContent: React.FC = () => {
         </div>
 
         {/* Description Paragraph */}
-        <div className="space-y-3 text-xs md:text-sm text-zinc-300 leading-relaxed bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800">
+        <div className="space-y-3 text-xs md:text-sm text-zinc-300 leading-relaxed bg-zinc-900/60 p-5 rounded-2xl border border-zinc-800 whitespace-pre-line">
           <p>{selectedExp.description}</p>
         </div>
 
